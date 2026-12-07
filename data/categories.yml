@@ -1,0 +1,15 @@
+- name: AI
+  slug: ai
+  description: Artificial intelligence, machine learning, and intelligent systems.
+- name: Cloud
+  slug: cloud
+  description: Cloud platforms, infrastructure, and architecture.
+- name: Security
+  slug: security
+  description: Security practices, tools, and architecture.
+- name: Data
+  slug: data
+  description: Data platforms, engineering, and analytics.
+- name: Emerging Technologies
+  slug: emerging-technologies
+  description: New technologies, ideas, and developments worth watching.

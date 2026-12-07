@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= current_page.data.title ? "#{h current_page.data.title} | " : "" %>Charles L Tech Radar</title>
+    <%= stylesheet_link_tag "site" %>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <%= link_to "Charles L Tech Radar", "/", class: "site-title" %>
+        <nav aria-label="Main navigation">
+          <% data.categories.each do |category| %>
+            <%= link_to category.name, "/#{category.slug}/" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <%= yield %>
+    </main>
+  </body>
+</html>

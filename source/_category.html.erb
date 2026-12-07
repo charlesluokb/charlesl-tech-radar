@@ -1,0 +1,13 @@
+<h1><%= h current_page.data.title %></h1>
+<p class="intro"><%= h current_page.data.description %></p>
+
+<% documents = documents_in(current_page.data.category) %>
+<% if documents.empty? %>
+  <p>No documents yet. Add a Markdown file to this category to get started.</p>
+<% else %>
+  <ul class="document-list">
+    <% documents.each do |document| %>
+      <li><%= link_to h(document_title(document)), document.url %></li>
+    <% end %>
+  </ul>
+<% end %>

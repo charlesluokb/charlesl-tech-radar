@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17243b;
+  background: #f7f9fc;
+  line-height: 1.6;
+}
+
+body { margin: 0; }
+.container { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+.site-header { background: #142a48; color: white; padding: 1.25rem 0; }
+.site-header a { color: white; }
+.site-title { font-size: 1.3rem; font-weight: 700; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: .75rem; }
+main { padding-top: 2rem !important; padding-bottom: 4rem !important; }
+a { color: #1450a3; }
+a:hover { text-decoration-thickness: .15em; }
+a:focus-visible { outline: 3px solid #e8a82c; outline-offset: 3px; }
+h1, h2 { line-height: 1.25; }
+.intro { color: #475b73; font-size: 1.1rem; }
+.category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 2rem; }
+.category-card { background: white; border: 1px solid #d5deea; border-radius: .5rem; padding: 1rem 1.25rem; }
+.category-card h2 { font-size: 1.2rem; margin-top: 0; }
+.category-card p { margin-bottom: 0; }
+.document-list li { margin: .5rem 0; }
+pre { overflow-x: auto; padding: 1rem; background: #e9eef5; }
+img { max-width: 100%; height: auto; }
