@@ -2,6 +2,7 @@ require "minitest/autorun"
 require "fileutils"
 require "open3"
 require "tmpdir"
+require "uri"
 
 class SiteTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
@@ -19,6 +20,13 @@ class SiteTest < Minitest::Test
         # A sample AI document
 
         A **Markdown** example.
+      MARKDOWN
+      FileUtils.mkdir_p(File.join(dir, "source", "ai", "nested"))
+      File.write(File.join(dir, "source", "ai", "nested", "guide.html.md"), <<~MARKDOWN)
+        ---
+        title: Nested guide
+        ---
+        # Nested guide
       MARKDOWN
 
       output, status = Open3.capture2e(
@@ -43,12 +51,28 @@ class SiteTest < Minitest::Test
 
       ai = File.read(File.join(dir, "build", "ai", "index.html"))
       assert_includes ai, "A sample AI document"
-      assert_match(%r{href=["'][^"']*ai/sample\.html["']}, ai)
-      refute_match(%r{href=["'][^"']*ai/index\.html["']}, ai)
+      assert_includes ai, "Nested guide"
+      assert_match(%r{href=["'][^"']*sample\.html["']}, ai)
+      refute_match(%r{href=["'][^"']*index\.html["'][^>]*>A sample AI document}, ai)
 
       document = File.read(File.join(dir, "build", "ai", "sample.html"))
       assert_includes document, "<strong>Markdown</strong>"
       assert_includes document, "Emerging Technologies"
+
+      base = URI("https://charlesluokb.github.io/charlesl-tech-radar/")
+      Dir.glob(File.join(dir, "build", "**", "*.html")).each do |page|
+        page_path = page.delete_prefix(File.join(dir, "build") + "/")
+        page_url = URI.join(base, page_path.sub(%r{index\.html\z}, ""))
+        File.read(page).scan(/href=["']([^"']+)["']/).flatten.each do |href|
+          next if href.start_with?("#") || URI(href).host
+
+          target = URI.join(page_url, href)
+          assert target.path.start_with?(base.path), "#{page_path}: #{href} escapes the Pages site"
+          relative_path = target.path.delete_prefix(base.path)
+          relative_path = File.join(relative_path, "index.html") if target.path.end_with?("/")
+          assert File.file?(File.join(dir, "build", relative_path)), "#{page_path}: #{href} points to a missing file"
+        end
+      end
     end
   end
 end

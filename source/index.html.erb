@@ -7,7 +7,7 @@ title: Home
 <div class="category-grid">
   <% data.categories.each do |category| %>
     <section class="category-card">
-      <h2><%= link_to category.name, "/#{category.slug}/" %></h2>
+      <h2><%= link_to category.name, "/#{category.slug}/index.html" %></h2>
       <p><%= h category.description %></p>
     </section>
   <% end %>

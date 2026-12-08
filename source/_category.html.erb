@@ -7,7 +7,7 @@
 <% else %>
   <ul class="document-list">
     <% documents.each do |document| %>
-      <li><%= link_to h(document_title(document)), document.url %></li>
+      <li><%= link_to h(document_title(document)), document %></li>
     <% end %>
   </ul>
 <% end %>

@@ -9,10 +9,10 @@
   <body>
     <header class="site-header">
       <div class="container">
-        <%= link_to "Charles L Tech Radar", "/", class: "site-title" %>
+        <%= link_to "Charles L Tech Radar", "/index.html", class: "site-title" %>
         <nav aria-label="Main navigation">
           <% data.categories.each do |category| %>
-            <%= link_to category.name, "/#{category.slug}/" %>
+            <%= link_to category.name, "/#{category.slug}/index.html" %>
           <% end %>
         </nav>
       </div>

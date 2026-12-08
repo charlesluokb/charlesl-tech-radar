@@ -1,3 +1,6 @@
+set :relative_links, true
+activate :relative_assets
+
 helpers do
   def documents_in(category)
     sitemap.resources.select do |resource|
